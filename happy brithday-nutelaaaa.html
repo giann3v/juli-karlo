@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD My Nutela! 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #fffafb; overflow-x: hidden; }
+        .font-romance { font-family: 'Dancing Script', cursive; }
+        
+        /* Floating Animation */
+        .floating { animation: float 3s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Heart Particles */
+        .heart-particle {
+            position: fixed;
+            top: -10%;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 0;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div id="bg-hearts"></div>
+
+    <div class="z-10 w-full max-w-lg text-center">
+        <div id="intro-card" class="glass-morphism rounded-[2.5rem] p-10 shadow-2xl shadow-pink-100 transition-all duration-700">
+            <div class="mb-6 floating">
+                <span class="text-6xl text-pink-500">🎁</span>
+            </div>
+            <h1 class="text-4xl font-romance text-pink-600 mb-4">Hello, My Nutela!</h1>
+            <p class="text-gray-500 mb-8 text-sm tracking-widest uppercase font-semibold">Special message just for you, dear nutella from your boyfriend, handsome giann</p>
+            
+            <button onclick="revealMessage()" id="btn-text" class="bg-pink-500 hover:bg-pink-600 text-white px-8 py-4 rounded-full font-bold transition-all transform hover:scale-105 shadow-lg active:scale-95">
+                Buka Pesan dari Falvi 💌
+            </button>
+        </div>
+
+        <div id="main-letter" class="hidden glass-morphism rounded-[2.5rem] p-8 md:p-12 shadow-2xl text-left border-t-8 border-pink-400 opacity-0 transition-all duration-1000">
+            <h2 class="text-3xl font-romance text-pink-600 mb-6">Happy Birthday, Honey!</h2>
+            
+            <div class="text-gray-700 leading-relaxed text-lg italic" id="typed-text">
+                </div>
+
+            <div class="mt-8 pt-6 border-t border-pink-100 flex flex-wrap gap-2 text-2xl">
+                😚😘🥰😽💕🩷💝❣️💘❤️💞💖💓💗💋💋💋🥳🥳🥳🎉🎉🎊🎊💌
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const message = `Happy Birthday to my most beautiful, loving, charming, and caring girlfriend!!! I love you so much and will always support you from afar. I know you've been through a lot, but I'm sure you'll be able to overcome it! I can't imagine life without you, you're the first person to make me feel loved and appreciated, and have always managed to make me smile since I met you, oh, I can't wait for you to go to Medan, honey, you have to go to Medan for college, there are so many playlists I want to make with you, honey. Maybe I'm giving this to you late, because I didn't have time to make it hehe. I'm sorry honey, don't leave me again, honey, I don't want to lose you for the second time again, especially for a long time like yesterday, I don't want to, honey:( Okay honey, maybe this is all I can say for you, the point is, you are the best girlfriend ever, my NUTELA! Happy Birthday again, I love you so much! <3`;
+
+        // Fungsi Animasi Hati
+        function createHearts() {
+            const symbols = ['❤️', '💖', '💕', '✨', '🌸'];
+            const container = document.getElementById('bg-hearts');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.opacity = Math.random();
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+        setInterval(createHearts, 300);
+
+        // Fungsi Munculkan Pesan
+        function revealMessage() {
+            const intro = document.getElementById('intro-card');
+            const letter = document.getElementById('main-letter');
+            const textContainer = document.getElementById('typed-text');
+
+            intro.style.opacity = '0';
+            intro.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                intro.classList.add('hidden');
+                letter.classList.remove('hidden');
+                setTimeout(() => {
+                    letter.style.opacity = '1';
+                    typeWriter(message, textContainer);
+                }, 100);
+            }, 700);
+        }
+
+        // Efek Mengetik
+        let i = 0;
+        function typeWriter(text, element) {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+                let speed = 40; // Kecepatan mengetik (ms)
+                if (text.charAt(i-1) === '.' || text.charAt(i-1) === '!') speed = 400;
+                setTimeout(() => typeWriter(text, element), speed);
+            }
+        }
+    </script>
+</body>
+</html>
